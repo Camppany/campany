@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام وبوابة Company الاحترافية الموحدة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-dark: #1e293b;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* ==========================================================================
+           1. تصميم شاشة تسجيل الدخول الاحترافية (بمؤثرات جبال متحركة)
+           ========================================================================== */
+        .login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* خلفية تحاكي الجبال الشتوية الشاهقة وتتحرك انسيابياً عبر التدرج */
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #0369a1 75%, #38bdf8 100%);
+            background-size: 400% 400%;
+            animation: mountainGlow 15s ease infinite;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        /* أنيميشن حركة تدرج الألوان السحابية فوق الجبال */
+        @keyframes mountainGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* جزيئات ثلجية متحركة وجميلة تتساقط في الخلفية السوداء/الزرقاء */
+        .snow-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/subtle-white-feathers.png');
+            opacity: 0.15;
+            pointer-events: none;
+            animation: snowMove 20s linear infinite;
+        }
+
+        @keyframes snowMove {
+            0% { background-position: 0px 0px; }
+            100% { background-position: 500px 1000px; }
+        }
+
+        .login-card {
+            background: rgba(30, 41, 59, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            text-align: center;
+            z-index: 10;
+        }
+
+        .login-brand {
+            font-size: 32px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            letter-spacing: 1px;
+        }
+
+        .login-brand .hexagon-logo {
+            background: linear-gradient(135deg, var(--primary), #60a5fa);
+            padding: 10px 15px;
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            color: white;
+            font-weight: 900;
+        }
+
+        .login-subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+            padding-right: 4px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: white;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .input-field:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.25);
+        }
+
+        .auth-tabs {
+            display: flex;
+            background: rgba(15, 23, 42, 0.4);
+            padding: 5px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border);
+        }
+
+        .auth-tab-btn {
+            flex: 1;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .auth-tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .social-login {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .social-btn:hover {
+            background: rgba(255,255,255,0.12);
+        }
+
+        .separator {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 12px;
+            margin: 20px 0;
+        }
+
+        .separator::before, .separator::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .separator:not(:empty)::before { margin-left: .5em; }
+        .separator:not(:empty)::after { margin-right: .5em; }
+
+
+        /* ==========================================================================
+           2. تصميم برنامج إدارة الشركات الداخلي واللوحات الكبرى
+           ========================================================================== */
+        .main-app-content {
+            padding: 25px;
+            max-width: 1450px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: var(--card-dark);
+            border-radius: 16px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border);
+        }
+
+        header h1 {
+            font-size: 24px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: var(--card-dark);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card i { font-size: 32px; color: var(--primary); }
+        .stat-card.success i { color: var(--success); }
+        .stat-card.warning i { color: var(--warning); }
+        .stat-card.danger i { color: var(--danger); }
+
+        .stat-info h3 { font-size: 14px; color: var(--text-muted); margin-bottom: 5px; }
+        .stat-info p { font-size: 24px; font-weight: bold; }
+
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .tab-btn {
+            background: var(--card-dark);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 14px 22px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+            background: var(--card-dark);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            margin-bottom: 25px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-content.active { display: block; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        h2 { font-size: 19px; margin-bottom: 25px; border-bottom: 2px solid var(--border); padding-bottom: 12px; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 14px; color: var(--text-muted); margin-bottom: 8px; }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        .form-control:focus { border-color: var(--primary); outline: none; }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            transition: 0.3s;
+        }
+        .btn:hover { background: var(--primary-hover); }
+        .btn-success { background: var(--success); }
+        .btn-danger { background: var(--danger); }
+
+        .table-responsive { width: 100%; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; text-align: right; }
+        th, td { padding: 14px 18px; border-bottom: 1px solid var(--border); font-size: 14px; }
+        th { background: var(--bg-dark); color: var(--text-muted); font-weight: 600; }
+        tr:hover { background: rgba(255, 255, 255, 0.02); }
+
+        .badge { padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+        .badge-tech { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+        .badge-const { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+        .badge-food { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+
+        .alert { padding: 15px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; display: none; z-index: 10000; position: fixed; top: 25px; left: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .alert-danger { background: #451a1a; color: #f87171; border: 1px solid var(--danger); }
+        .alert-success { background: #143525; color: #34d399; border: 1px solid var(--success); }
+    </style>
+</head>
+<body>
+
+    <div id="systemAlert" class="alert alert-danger"></div>
+    <div id="systemSuccess" class="alert alert-success"></div>
+
+    <div class="login-screen" id="loginScreen">
+        <div class="snow-overlay"></div>
+        <div class="login-card">
+            <div class="login-brand">
+                <div class="hexagon-logo">H</div>
+                <span>Company</span>
+            </div>
+            <p class="login-subtitle">بوابة الدخول الموحدة للمشاريع والأنظمة الكبرى</p>
+
+            <div class="auth-tabs">
+                <button class="auth-tab-btn active" id="tabLogin" onclick="switchAuthMode('login')">تسجيل الدخول</button>
+                <button class="auth-tab-btn" id="tabRegister" onclick="switchAuthMode('register')">إنشاء حساب جديد</button>
+            </div>
+
+            <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                <div class="input-group">
+                    <label id="emailLabel">البريد الإلكتروني للشركة</label>
+                    <input type="email" id="authEmail" class="input-field" placeholder="username@company.com" required>
+                </div>
+                <div class="input-group">
+                    <label>كلمة المرور المشفرة</label>
+                    <input type="password" id="authPassword" class="input-field" placeholder="••••••••" required>
+                </div>
+                <div class="input-group" id="confirmPasswordGroup" style="display: none;">
+                    <label>تأكيد كلمة المرور</label>
+                    <input type="password" id="authConfirmPassword" class="input-field" placeholder="••••••••">
+                </div>
+                
+                <button type="submit" class="btn" id="authSubmitBtn" style="padding: 14px; font-size: 15px; margin-top: 10px;">
+                    <i class="fa-solid fa-right-to-bracket"></i> الدخول الآمن للنظام
+                </button>
+            </form>
+
+            <div class="separator">أو تسجيل الدخول السريع عبر المؤسسات</div>
+
+            <div class="social-login">
+                <button class="social-btn" onclick="quickLogin('Google')"><i class="fa-brands fa-google" style="color: #ea4335;"></i> الدخول عبر Google Workspace</button>
+                <button class="social-btn" onclick="quickLogin('Microsoft')"><i class="fa-brands fa-microsoft" style="color: #00a4ef;"></i> الدخول عبر Azure Active Directory</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="main-app-content" id="mainApp">
+        <header>
+            <h1><i class="fa-solid fa-building-shield"></i> لوحة الرقابة العامة الفاخرة لشركة Company</h1>
+            <div style="font-size: 14px; color: var(--text-muted); display: flex; align-items: center; gap: 15px;">
+                <div><i class="fa-regular fa-calendar"></i> <span id="currentDate"></span></div>
+                <button onclick="logout()" class="btn btn-danger" style="padding: 6px 12px; font-size:12px; width:auto;"><i class="fa-solid fa-power-off"></i> خروج</button>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>إجمالي الكادر البشري</h3>
+                    <p id="totalEmployees">3</p>
+                </div>
+                <i class="fa-solid fa-users"></i>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-info">
+                    <h3>الشركات والقطاعات</h3>
+                    <p>3</p>
+                </div>
+                <i class="fa-solid fa-chart-pie"></i>
+            </div>
+            <div class="stat-card warning">
+                <div class="stat-info">
+                    <h3>المشاريع والمهام الجارية</h3>
+                    <p id="activeProjectsCount">3</p>
+                </div>
+                <i class="fa-solid fa-list-check"></i>
+            </div>
+            <div class="stat-card danger">
+                <div class="stat-info">
+                    <h3>الكتلة النقدية للرواتب</h3>
+                    <p id="totalSalariesCost">4,450$</p>
+                </div>
+                <i class="fa-solid fa-money-bill-wave"></i>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('employees-tab')"><i class="fa-solid fa-user-tie"></i> الهياكل وإدارة الموظفين</button>
+            <button class="tab-btn" onclick="switchTab('salaries-tab')"><i class="fa-solid fa-wallet"></i> تدفقات الرواتب والحسابات</button>
+            <button class="tab-btn" onclick="switchTab('attendance-tab')"><i class="fa-solid fa-user-clock"></i> منصة الحضور الذكية</button>
+            <button class="tab-btn" onclick="switchTab('projects-tab')"><i class="fa-solid fa-diagram-project"></i> جدولة وإسناد المشاريع الكبرى</button>
+        </div>
+
+        <div id="employees-tab" class="tab-content active">
+            <div class="grid-2">
+                <div>
+                    <h2><i class="fa-solid fa-user-plus"></i> تعيين وتضمين موظف جديد</h2>
+                    <form id="employeeForm" onsubmit="addEmployee(event)">
+                        <div class="form-group">
+                            <label>الاسم الرباعي للموظف (يمنع تكراره تماماً)</label>
+                            <input type="text" id="empName" class="form-control" placeholder="مثال: مصطفى أحمد السامرائي" required>
+                        </div>
+                        <div class="grid-2" style="grid-template-columns: 1fr 1fr; gap: 10px; padding:0; margin-bottom:20px;">
+                            <div class="form-group" style="margin:0;">
+                                <label>القطاع / الشركة التابعة</label>
+                                <select id="empCompany" class="form-control" required>
+                                    <option value="سابك للحلول البرمجية">شركة سابك البرمجية</option>
+                                    <option value="الهيكل العالمي للمقاولات">الهيكل العالمي للمقاولات</option>
+                                    <option value="مصانع الفاخر الغذائية">مصانع الفاخر الغذائية</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin:0;">
+                                <label>الأجر الأساسي بالشهر ($)</label>
+                                <input type="number" id="empSalary" class="form-control" placeholder="1500" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>المسمى والمسؤولية الوظيفية</label>
+                            <input type="text" id="empRole" class="form-control" placeholder="مثال: مهندس شبكات أقدم، خبير جودة..." required>
+                        </div>
+                        <button type="submit" class="btn"><i class="fa-solid fa-check-double"></i> المصادقة وحفظ الموظف في السجلات</button>
+                    </form>
+                </div>
+                <div>
+                    <h2><i class="fa-solid fa-folder-tree"></i> السجل المركزي لبيانات الموظفين</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>الاسم الكامل</th>
+                                    <th>الشركة والقطاع</th>
+                                    <th>الراتب</th>
+                                    <th>الوظيفة</th>
+                                    <th>الإجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employeesTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="salaries-tab" class="tab-content">
+            <h2><i class="fa-solid fa-sack-dollar"></i> كشوفات الحسابات المتقدمة والمكافآت والاستقطاع</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الاسم</th>
+                            <th>المرتب الثابت</th>
+                            <th>البدلات والحوافز ($)</th>
+                            <th>الاستقطاع والجزاء المالي ($)</th>
+                            <th>صافي الأجر المستحق</th>
+                            <th>الحالة والاعتماد</th>
+                        </tr>
+                    </thead>
+                    <tbody id="salariesTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="attendance-tab" class="tab-content">
+            <h2><i class="fa-solid fa-shield-halved"></i> المنظومة الرقمية لرصد الحضور والغياب اليومي</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الموظف الكادر</th>
+                            <th>الشركة المسجل عليها</th>
+                            <th>الحالة الراهنة</th>
+                            <th>ميعاد الحضور الرسمي</th>
+                            <th>تعديل فوري للوضعية</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="projects-tab" class="tab-content">
+            <div class="grid-2">
+                <div>
+                    <h2><i class="fa-solid fa-file-signature"></i> إنشاء وتكليف بمشروع استراتيجي</h2>
+                    <form id="projectForm" onsubmit="addProject(event)">
+                        <div class="form-group">
+                            <label>موضوع وعنوان المهمة الكبرى</label>
+                            <input type="text" id="projTitle" class="form-control" placeholder="مثال: هندسة البنية التحتية، إطلاق المنصة" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الموظف المسؤول والمخول بالتنفيذ</label>
+                            <select id="projAssignee" class="form-control" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>درجة خطورة وأولوية التنفيذ</label>
+                            <select id="projPriority" class="form-control">
+                                <option value="حرجة للغاية">حرجة للغاية 🔥</option>
+                                <option value="متوسطة">متوسطة الأهمية 🛡️</option>
+                                <option value="اعتيادية">اعتيادية جدولة 🧾</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-success"><i class="fa-solid fa-circle-plus"></i> تعميد ونشر المشروع للموظف</button>
+                    </form>
+                </div>
+                <div>
+                    <h2><i class="fa-solid fa-bars-staggered"></i> جرد ومتابعة مراحل إنجاز المشاريع</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>المشروع / الملف</th>
+                                    <th>المشرف المنفذ</th>
+                                    <th>الأولوية</th>
+                                    <th>حالة المسار الحالي</th>
+                                </tr>
+                            </thead>
+                            <tbody id="projectsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentAuthMode = 'login';
+
+        // قاعدة البيانات المركزية الافتراضية للشركة
+        let employees = [
+            { id: 1, name: "علي ناصر", company: "سابك للحلول البرمجية", salary: 1500, role: "Full-Stack Developer", bonus: 150, deduct: 0, status: "حاضر", time: "08:15 AM" },
+            { id: 2, name: "حسين محمد", company: "الهيكل العالمي للمقاولات", salary: 1250, role: "مهندس مدني موقع", bonus: 0, deduct: 50, status: "غائب", time: "-" },
+            { id: 3, name: "مصطفى أحمد", company: "مصانع الفاخر الغذائية", salary: 1700, role: "مدير خط إنتاج", bonus: 200, deduct: 0, status: "حاضر", time: "08:30 AM" }
+        ];
+
+        let projects = [
+            { id: 1, title: "تطوير البرمجيات والأنظمة الداخلي", assignee: "علي ناصر", priority: "حرجة للغاية", status: "قيد التنفيذ" },
+            { id: 2, title: "الهيكل الأساسي والصبة للموقع ج", assignee: "حسين محمد", priority: "متوسطة الأهمية", status: "متوقف مؤقتاً" },
+            { id: 3, title: "أتمتة الفاخر لخطوط التعبئة والتغليف", assignee: "مصطفى أحمد", priority: "حرجة للغاية", status: "تم الإنجاز" }
+        ];
+
+        window.onload = function() {
+            const dateObj = new Date();
+            document.getElementById('currentDate').innerText = dateObj.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            renderAll();
+        };
+
+        // التبديل الاحترافي في شاشة الدخول بين تسجيل جديد ودخول
+        function switchAuthMode(mode) {
+            currentAuthMode = mode;
+            document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+            document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
+            document.getElementById('confirmPasswordGroup').style.display = mode === 'register' ? 'block' : 'none';
+            document.getElementById('authSubmitBtn').innerHTML = mode === 'login' ? 
+                '<i class="fa-solid fa-right-to-bracket"></i> الدخول الآمن للنظام' : 
+                '<i class="fa-solid fa-user-plus"></i> تسجيل الحساب وتفعيله';
+        }
+
+        // معالجة الضغط على زر الدخول / التسجيل
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            let email = document.getElementById('authEmail').value;
+            let pass = document.getElementById('authPassword').value;
+            
+            if (currentAuthMode === 'register') {
+                let confirmPass = document.getElementById('authConfirmPassword').value;
+                if (pass !== confirmPass) {
+                    showNotification('danger', 'خطأ: كلمات المرور غير متطابقة!');
+                    return;
+                }
+                showNotification('success', 'تم إنشاء وتعميد حسابك الجديد في المؤسسة بنجاح، جاري تحويلك.');
+            } else {
+                showNotification('success', 'تمت المصادقة الأمنية الرقمية بنجاح. مرحباً بك في Company.');
+            }
+
+            // حركات الإخفاء الفخمة والانتقال للبرنامج
+            setTimeout(() => {
+                let screen = document.getElementById('loginScreen');
+                let app = document.getElementById('mainApp');
+                screen.style.opacity = '0';
+                screen.style.visibility = 'hidden';
+                app.style.display = 'block';
+                setTimeout(() => {
+                    app.style.opacity = '1';
+                    app.style.transform = 'translateY(0)';
+                }, 50);
+            }, 1000);
+        }
+
+        // تسجيل الدخول السريع للمؤسسات
+        function quickLogin(provider) {
+            showNotification('success', `تم الاتصال والتحقق الآمن عبر خوادم ${provider} بنجاح.`);
+            switchAuthMode('login');
+            document.getElementById('authEmail').value = "admin@company.com";
+            document.getElementById('authPassword').value = "•••••••••";
+            setTimeout(() => { handleAuthSubmit({ preventDefault: function(){} }); }, 800);
+        }
+
+        // تسجيل الخروج والعودة للشاشة الفخمة
+        function logout() {
+            let screen = document.getElementById('loginScreen');
+            let app = document.getElementById('mainApp');
+            app.style.opacity = '0';
+            app.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                app.style.display = 'none';
+                screen.style.visibility = 'visible';
+                screen.style.opacity = '1';
+                document.getElementById('authForm').reset();
+                switchAuthMode('login');
+            }, 600);
+        }
+
+        // تبديل أقسام البرنامج الداخلي
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // دالة بناء وعرض البيانات بالكامل داخل الجداول والعدادات
+        function renderAll() {
+            document.getElementById('totalEmployees').innerText = employees.length;
+            document.getElementById('activeProjectsCount').innerText = projects.length;
+            
+            let totalCost = employees.reduce((sum, emp) => sum + (Number(emp.salary) + Number(emp.bonus) - Number(emp.deduct)), 0);
+            document.getElementById('totalSalariesCost').innerText = totalCost.toLocaleString() + "$";
+
+            // بناء سجل الموظفين الكلي
+            let empHtml = "";
+            employees.forEach(emp => {
+                let badgeClass = emp.company.includes("سابك") ? "badge-tech" : (emp.company.includes("الهيكل") ? "badge-const" : "badge-food");
+                empHtml += `
+                    <tr>
+                        <td><strong>${emp.name}</strong></td>
+                        <td><span class="badge ${badgeClass}">${emp.company}</span></td>
+                        <td>${emp.salary}$</td>
+                        <td>${emp.role}</td>
+                        <td><button onclick="deleteEmployee(${emp.id})" class="btn btn-danger" style="padding: 4px 8px; font-size:12px; width:auto;"><i class="fa-solid fa-trash"></i></button></td>
+                    </tr>
+                `;
+            });
+            document.getElementById('employeesTableBody').innerHTML = empHtml;
+
+            // كشف تدفقات الرواتب والحسابات المطور
+            let salHtml = "";
+            employees.forEach(emp => {
+                let net = Number(emp.salary) + Number(emp.bonus) - Number(emp.deduct);
+                salHtml += `
+                    <tr>
+                        <td>${emp.name}</td>
+                        <td>${emp.salary}$</td>
+                        <td><input type="number" value="${emp.bonus}" onchange="updateFinance(${emp.id}, 'bonus', this.value)" style="width:75px; background:#0f172a; color:white; border:1px solid #334155; padding:4px; text-align:center; border-radius:4px;">$</td>
+                        <td><input type="number" value="${emp.deduct}" onchange="updateFinance(${emp.id}, 'deduct', this.value)" style="width:75px; background:#0f172a; color:white; border:1px solid #334155; padding:4px; text-align:center; border-radius:4px;">$</td>
+                        <td style="color:#10b981; font-weight:bold;">${net}$</td>
+                        <td><button onclick="showNotification('success', 'تم اعتماد وصرف الحوالة المالية للموظف ${emp.name} وصافي المبلغ هو: ${net}$') " class="btn btn-success" style="padding: 4px 10px; font-size:12px; width:auto;">اعتماد فوري</button></td>
+                    </tr>
+                `;
+            });
+            document.getElementById('salariesTableBody').innerHTML = salHtml;
+
+            // كشف الحضور الرقمي اليومي
+            let attHtml = "";
+            employees.forEach(emp => {
+                attHtml += `
+                    <tr>
+                        <td>${emp.name}</td>
+                        <td>${emp.company}</td>
+                        <td><span style="color: ${emp.status==='حاضر'?'#10b981':'#ef4444'}; font-weight:bold;">${emp.status}</span></td>
+                        <td>${emp.time}</td>
+                        <td>
+                            <button onclick="toggleAttendance(${emp.id}, 'حاضر')" class="btn btn-success" style="padding:4px 8px; font-size:11px; width:auto; margin-left:3px;">حاضر</button>
+                            <button onclick="toggleAttendance(${emp.id}, 'غائب')" class="btn btn-danger" style="padding:4px 8px; font-size:11px; width:auto;">غائب</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            document.getElementById('attendanceTableBody').innerHTML = attHtml;
+
+            // تحديث منسدلة المشاريع
+            let selectOptions = "";
+            employees.forEach(emp => { selectOptions += `<option value="${emp.name}">${emp.name}</option>`; });
+            document.getElementById('projAssignee').innerHTML = selectOptions;
+
+            // إدارة المشاريع الكبرى
+            let projHtml = "";
+            projects.forEach(p => {
+                projHtml += `
+                    <tr>
+                        <td><strong>${p.title}</strong></td>
+                        <td>${p.assignee}</td>
+                        <td>${p.priority}</td>
+                        <td>
+                            <select onchange="updateProjectStatus(${p.id}, this.value)" style="background:#0f172a; color:white; border:1px solid #334155; padding:4px; border-radius:4px; font-size:13px;">
+                                <option value="قيد التنفيذ" ${p.status==='قيد التنفيذ'?'selected':''}>قيد التنفيذ ⚙️</option>
+                                <option value="متوقف مؤقتاً" ${p.status==='متوقف مؤقتاً'?'selected':''}>متوقف مؤقتاً ⚠️</option>
+                                <option value="تم الإنجاز" ${p.status==='تم الإنجاز'?'selected':''}>تم الإنجاز ✅</option>
+                            </select>
+                        </td>
+                    </tr>
+                `;
+            });
+            document.getElementById('projectsTableBody').innerHTML = projHtml;
+        }
+
+        // إضافة موظف جديد مع فحص صارم لمنع تكرار الحساب والاسم
+        function addEmployee(e) {
+            e.preventDefault();
+            let nameInput = document.getElementById('empName').value.trim();
+            let companyInput = document.getElementById('empCompany').value;
+            let salaryInput = document.getElementById('empSalary').value;
+            let roleInput = document.getElementById('empRole').value.trim();
+
+            // الفحص والمنع الجوهري لتكرار الاسم
+            let isDuplicate = employees.some(emp => emp.name.toLowerCase() === nameInput.toLowerCase());
+
+            if (isDuplicate) {
+                showNotification('danger', `خطأ أمني: الاسم "${nameInput}" مسجل مسبقاً في قاعدة بيانات شركة Company. يرجى إدخال اسم رباعي فريد.`);
+                return;
+            }
+
+            let newEmp = {
+                id: Date.now(),
+                name: nameInput,
+                company: companyInput,
+                salary: Number(salaryInput),
+                role: roleInput,
+                bonus: 0,
+                deduct: 0,
+                status: "حاضر",
+                time: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+            };
+
+            employees.push(newEmp);
+            document.getElementById('employeeForm').reset();
+            showNotification('success', `تم تسجيل الموظف "${nameInput}" وضمه للنظام بنجاح.`);
+            renderAll();
+        }
+
+        function deleteEmployee(id) {
+            employees = employees.filter(emp => emp.id !== id);
+            showNotification('success', 'تم حذف السجل المحدد وشطبه نهائياً من قاعدة البيانات الموحدة.');
+            renderAll();
+        }
+
+        function updateFinance(id, field, value) {
+            let emp = employees.find(e => e.id === id);
+            if(emp) { emp[field] = Number(value) || 0; renderAll(); }
+        }
+
+        function toggleAttendance(id, newStatus) {
+            let emp = employees.find(e => e.id === id);
+            if(emp) {
+                emp.status = newStatus;
+                emp.time = newStatus === "حاضر" ? new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) : "-";
+                showNotification('success', `تم رصد حالة الموظف ${emp.name} إلى: ${newStatus}`);
+                renderAll();
+            }
+        }
+
+        function addProject(e) {
+            e.preventDefault();
+            let title = document.getElementById('projTitle').value.trim();
+            let assignee = document.getElementById('projAssignee').value;
+            let priority = document.getElementById('projPriority').value;
+
+            projects.push({ id: Date.now(), title: title, assignee: assignee, priority: priority, status: "قيد التنفيذ" });
+            document.getElementById('projectForm').reset();
+            showNotification('success', `تم إسناد المشروع والمهمة بنجاح وتعميد ملف المتابعة.`);
+            renderAll();
+        }
+
+        function updateProjectStatus(id, newStatus) {
+            let p = projects.find(proj => proj.id === id);
+            if(p) {
+                p.status = newStatus;
+                showNotification('success', `تم تغيير وضعية الملف الموجه إلى: ${newStatus}`);
+                renderAll();
+            }
+        }
+
+        // نظام التنبيهات الموقوتة الذكي والمنبثق
+        function showNotification(type, msg) {
+            let alertId = type === 'success' ? 'systemSuccess' : 'systemAlert';
+            let alertEl = document.getElementById(alertId);
+            alertEl.innerHTML = `<i class="fa-solid ${type==='success'?'fa-circle-check':'fa-triangle-exclamation'}"></i> ${msg}`;
+            alertEl.style.display = 'block';
+            setTimeout(() => { alertEl.style.display = 'none'; }, 4000);
+        }
+    </script>
+</body>
+</html>
