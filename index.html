@@ -3,867 +3,721 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نظام وبوابة Company الاحترافية الموحدة</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>محاكاة الأعماق - نسخة الزجاج السائل السلسة</title>
     <style>
-        :root {
-            --bg-dark: #0f172a;
-            --card-dark: #1e293b;
-            --primary: #3b82f6;
-            --primary-hover: #2563eb;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --danger: #ef4444;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border: #334155;
-        }
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
 
         * {
             box-sizing: border-box;
+            font-family: 'Cairo', 'Segoe UI', sans-serif;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* سلاسة فائقة لكل حركات اللعبة */
         }
 
-        body, html {
-            width: 100%;
-            height: 100%;
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            overflow-x: hidden;
-        }
-
-        /* ==========================================================================
-           1. تصميم شاشة تسجيل الدخول الاحترافية (بمؤثرات جبال متحركة)
-           ========================================================================== */
-        .login-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 9999;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            /* خلفية تحاكي الجبال الشتوية الشاهقة وتتحرك انسيابياً عبر التدرج */
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #0369a1 75%, #38bdf8 100%);
+        body {
+            background: linear-gradient(135deg, #020b14, #051e2e, #0a2d3d);
             background-size: 400% 400%;
-            animation: mountainGlow 15s ease infinite;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
+            animation: oceanGlow 15s ease infinite;
+            color: #ffffff;
+            padding: 30px 15px;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
         }
 
-        /* أنيميشن حركة تدرج الألوان السحابية فوق الجبال */
-        @keyframes mountainGlow {
+        @keyframes oceanGlow {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
 
-        /* جزيئات ثلجية متحركة وجميلة تتساقط في الخلفية السوداء/الزرقاء */
-        .snow-overlay {
-            position: absolute;
+        #particles-canvas {
+            position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: url('https://www.transparenttextures.com/patterns/subtle-white-feathers.png');
-            opacity: 0.15;
+            z-index: -1;
             pointer-events: none;
-            animation: snowMove 20s linear infinite;
         }
 
-        @keyframes snowMove {
-            0% { background-position: 0px 0px; }
-            100% { background-position: 500px 1000px; }
-        }
-
-        .login-card {
-            background: rgba(30, 41, 59, 0.45);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 40px;
-            border-radius: 24px;
-            width: 100%;
-            max-width: 450px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
-            text-align: center;
-            z-index: 10;
-        }
-
-        .login-brand {
-            font-size: 32px;
-            font-weight: 800;
-            color: #ffffff;
-            margin-bottom: 5px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            letter-spacing: 1px;
-        }
-
-        .login-brand .hexagon-logo {
-            background: linear-gradient(135deg, var(--primary), #60a5fa);
-            padding: 10px 15px;
-            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
-            color: white;
-            font-weight: 900;
-        }
-
-        .login-subtitle {
-            color: var(--text-muted);
-            font-size: 14px;
-            margin-bottom: 30px;
-        }
-
-        .input-group {
-            margin-bottom: 20px;
-            text-align: right;
-        }
-
-        .input-group label {
-            display: block;
-            font-size: 13px;
-            color: #cbd5e1;
-            margin-bottom: 8px;
-            padding-right: 4px;
-        }
-
-        .input-field {
-            width: 100%;
-            padding: 14px 16px;
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            color: white;
-            font-size: 14px;
-            transition: 0.3s;
-        }
-
-        .input-field:focus {
-            border-color: var(--primary);
-            outline: none;
-            box-shadow: 0 0 10px rgba(59, 130, 246, 0.25);
-        }
-
-        .auth-tabs {
-            display: flex;
-            background: rgba(15, 23, 42, 0.4);
-            padding: 5px;
-            border-radius: 10px;
+        h1 {
+            font-size: 40px;
+            color: #00fff0;
+            text-shadow: 0 0 20px rgba(0, 255, 240, 0.6);
             margin-bottom: 25px;
-            border: 1px solid var(--border);
         }
 
-        .auth-tab-btn {
-            flex: 1;
-            padding: 10px;
-            background: transparent;
+        h2 {
+            font-size: 22px;
+            color: #00e5ff;
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(0, 229, 255, 0.1);
+            padding-bottom: 8px;
+        }
+
+        button {
+            background: linear-gradient(45deg, #008acb, #00fff0);
             border: none;
-            color: var(--text-muted);
+            color: #020b14;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 12px;
             cursor: pointer;
-            font-weight: 600;
-            font-size: 14px;
-            border-radius: 8px;
-            transition: 0.3s;
+            box-shadow: 0 0 12px rgba(0, 255, 240, 0.2);
         }
 
-        .auth-tab-btn.active {
-            background: var(--primary);
-            color: white;
+        button:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 5px 20px #00fff0;
+            color: #fff;
+        }
+        
+        button:active {
+            transform: scale(0.95);
         }
 
-        .social-login {
-            margin-top: 25px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .social-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            width: 100%;
-            padding: 12px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            color: white;
+        input {
+            padding: 14px;
+            font-size: 16px;
             border-radius: 10px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 500;
-            transition: 0.3s;
-        }
-
-        .social-btn:hover {
-            background: rgba(255,255,255,0.12);
-        }
-
-        .separator {
-            display: flex;
-            align-items: center;
+            border: 2px solid rgba(0, 255, 240, 0.5);
+            background-color: rgba(6, 21, 36, 0.7);
+            backdrop-filter: blur(5px);
+            color: white;
+            margin: 10px;
+            width: 85%;
+            max-width: 400px;
             text-align: center;
-            color: var(--text-muted);
-            font-size: 12px;
-            margin: 20px 0;
         }
 
-        .separator::before, .separator::after {
-            content: '';
-            flex: 1;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-        .separator:not(:empty)::before { margin-left: .5em; }
-        .separator:not(:empty)::after { margin-right: .5em; }
-
-
-        /* ==========================================================================
-           2. تصميم برنامج إدارة الشركات الداخلي واللوحات الكبرى
-           ========================================================================== */
-        .main-app-content {
-            padding: 25px;
-            max-width: 1450px;
-            margin: 0 auto;
+        /* حاويات الـ Glass Liquid الشفافة الاحترافية */
+        .screen {
+            display: none;
             opacity: 0;
             transform: translateY(20px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
+            max-width: 1350px;
+            margin: 0 auto;
+            background: rgba(4, 19, 31, 0.45); /* زجاجي شفاف سائل */
+            backdrop-filter: blur(20px); /* تأثير ضبابي قوي */
+            -webkit-backdrop-filter: blur(20px);
+            padding: 35px 20px;
+            border-radius: 28px;
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
         }
 
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px;
-            background: var(--card-dark);
-            border-radius: 16px;
-            margin-bottom: 25px;
-            border: 1px solid var(--border);
+        /* فئة التفعيل السلس */
+        .screen.active { 
+            display: block; 
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        header h1 {
-            font-size: 24px;
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            gap: 12px;
+        .settings-container {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            z-index: 100;
         }
 
-        .stats-grid {
+        .settings-btn {
+            background: rgba(6, 21, 36, 0.6);
+            border: 1px solid #00fff0;
+            color: #00fff0;
+            font-size: 20px;
+            padding: 6px 14px;
+            border-radius: 50px;
+        }
+
+        .settings-dropdown {
+            display: none;
+            position: absolute;
+            top: 45px;
+            right: 0;
+            background: rgba(4, 16, 27, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid #00fff0;
+            border-radius: 12px;
+            width: 250px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .settings-dropdown button {
+            background: none; border: none; box-shadow: none; color: white; width: 100%;
+            padding: 12px 15px; margin: 0; border-radius: 0; text-align: right;
+        }
+
+        .settings-dropdown button:hover { background: rgba(0, 255, 240, 0.15); color: #00fff0; }
+
+        .stats-bar {
+            display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap;
+            background: rgba(2, 11, 20, 0.5); backdrop-filter: blur(10px);
+            padding: 15px; border-radius: 18px; margin-bottom: 25px; font-size: 19px;
+            font-weight: bold; border: 1px solid rgba(0, 95, 135, 0.4);
+        }
+
+        /* تقسيم توزيع الأماكن */
+        .game-layout {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px;
-            margin-bottom: 25px;
+            grid-template-columns: 1.1fr 1.1fr;
+            gap: 25px;
         }
 
-        .stat-card {
-            background: var(--card-dark);
-            padding: 25px;
-            border-radius: 16px;
-            border: 1px solid var(--border);
+        @media (max-width: 850px) {
+            .game-layout { grid-template-columns: 1fr; }
+        }
+
+        .section-box {
+            background: rgba(3, 14, 23, 0.4); /* شفافية سائلة زجاجية */
+            backdrop-filter: blur(15px);
+            padding: 22px;
+            border-radius: 22px;
+            border: 1px solid rgba(0, 95, 135, 0.3);
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            flex-direction: column;
+            gap: 15px;
         }
 
-        .stat-card i { font-size: 32px; color: var(--primary); }
-        .stat-card.success i { color: var(--success); }
-        .stat-card.warning i { color: var(--warning); }
-        .stat-card.danger i { color: var(--danger); }
-
-        .stat-info h3 { font-size: 14px; color: var(--text-muted); margin-bottom: 5px; }
-        .stat-info p { font-size: 24px; font-weight: bold; }
-
-        .tabs {
+        /* تصميم أزرار التبويب الفخمة للتبديل بين الحقيبة والمقايضة */
+        .tabs-header {
             display: flex;
-            gap: 12px;
-            margin-bottom: 25px;
-            overflow-x: auto;
-            padding-bottom: 5px;
+            background: rgba(2, 10, 18, 0.6);
+            border-radius: 14px;
+            padding: 5px;
+            gap: 5px;
+            border: 1px solid rgba(0, 255, 240, 0.15);
         }
-
         .tab-btn {
-            background: var(--card-dark);
-            color: var(--text-muted);
-            border: 1px solid var(--border);
-            padding: 14px 22px;
+            flex: 1;
+            background: none;
+            color: #8ba2b5;
+            box-shadow: none;
+            padding: 10px;
+            font-size: 15px;
             border-radius: 10px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            white-space: nowrap;
         }
-
-        .tab-btn.active, .tab-btn:hover {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        .tab-btn.tab-active {
+            background: linear-gradient(45deg, #005f87, #00fff0);
+            color: #020b14;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,255,240,0.2);
         }
 
         .tab-content {
             display: none;
-            background: var(--card-dark);
-            padding: 30px;
-            border-radius: 16px;
-            border: 1px solid var(--border);
-            margin-bottom: 25px;
-            animation: fadeIn 0.4s ease;
+            opacity: 0;
+            transform: scale(0.98);
+        }
+        .tab-content.content-active {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            opacity: 1;
+            transform: scale(1);
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
+        /* زر التحصيل الدائري الخرافي المطور */
+        .click-cyber-btn {
+            width: 150px; height: 150px; border-radius: 50%;
+            background: radial-gradient(circle, #00fff0 0%, #004d6f 70%, #020b14 100%);
+            border: 3px solid rgba(0, 255, 240, 0.7);
+            color: white; font-size: 18px; font-weight: bold; cursor: pointer;
+            margin: 15px auto; display: flex; align-items: center; justify-content: center;
+            user-select: none; box-shadow: 0 0 25px rgba(0, 255, 240, 0.3);
+        }
+        .click-cyber-btn:hover { box-shadow: 0 0 40px #00fff0; transform: scale(1.04); }
+        .click-cyber-btn:active { transform: scale(0.92); }
+
+        .energy-container {
+            background: rgba(2, 11, 20, 0.7); border-radius: 10px;
+            width: 100%; height: 18px; overflow: hidden; border: 1px solid rgba(0, 95, 135, 0.4);
+        }
+        .energy-bar {
+            background: linear-gradient(90deg, #005f87, #00fff0, #00ff66);
+            width: 100%; height: 100%; box-shadow: 0 0 10px #00fff0;
         }
 
-        .tab-content.active { display: block; }
-        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
-        h2 { font-size: 19px; margin-bottom: 25px; border-bottom: 2px solid var(--border); padding-bottom: 12px; color: var(--primary); display: flex; align-items: center; gap: 8px; }
-        .form-group { margin-bottom: 20px; }
-        .form-group label { display: block; font-size: 14px; color: var(--text-muted); margin-bottom: 8px; }
+        /* قوائم المتجر العمودية الشفافة */
+        .eggs-vertical-list { display: flex; flex-direction: column; gap: 10px; max-height: 380px; overflow-y: auto; padding-right: 5px; }
+        .egg-item-card {
+            background: rgba(2, 11, 20, 0.3); border: 1px solid rgba(0, 95, 135, 0.2);
+            border-radius: 14px; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between;
+        }
+        .egg-item-card:hover { border-color: #00fff0; background: rgba(4, 22, 39, 0.4); }
+        .egg-info { text-align: right; }
+        .egg-info h3 { font-size: 15px; }
+        .egg-info p { font-size: 13px; color: #00ffaa; }
+
+        /* الانفنتوري وقائمة الكروت القابلة للضغط والبيع */
+        .grid-list {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 12px;
+            max-height: 320px; overflow-y: auto; padding: 8px; background: rgba(2, 11, 20, 0.5);
+            border-radius: 14px; border: 1px solid rgba(0, 95, 135, 0.2);
+        }
+
+        .pet-card {
+            background: rgba(6, 21, 36, 0.5); border-radius: 12px; padding: 12px 6px;
+            border: 2px solid #005f87; text-align: center; display: flex; flex-direction: column;
+            align-items: center; gap: 5px; cursor: pointer; position: relative; overflow: hidden;
+        }
+        .pet-card:hover {
+            transform: translateY(-3px);
+            border-color: #ffaa00;
+            box-shadow: 0 4px 15px rgba(255, 170, 0, 0.3);
+        }
+        /* تلميح صغير يوضح للاعب أنه يمكنه الضغط للبيع */
+        .pet-card::after {
+            content: "اضغط للبيع 💰"; position: absolute; bottom: 0; left: 0; width: 100%;
+            background: rgba(255, 170, 0, 0.9); color: #020b14; font-size: 10px; font-weight: bold;
+            padding: 2px 0; transform: translateY(100%); transition: 0.2s;
+        }
+        .pet-card:hover::after { transform: translateY(0); }
+
+        .pet-avatar { font-size: 35px; filter: drop-shadow(0 0 6px rgba(0, 255, 240, 0.4)); }
+
+        /* ندرة الكروت */
+        .rarity-ضعيف { color: #8ba2b5; border-color: #435866; }
+        .rarity-نادر { color: #00ffaa; border-color: #00ffaa; }
+        .rarity-خرافي { color: #00e5ff; border-color: #00e5ff; font-weight: bold; }
+        .rarity-سيكرت { color: #ffaa00; border-color: #ffaa00; font-weight: bold; }
+        .rarity-أساطير { color: #ff0055; border-color: #ff0055; font-weight: bold; }
+
+        /* نافذة مبروك المنبثقة والبيع بنصف الشاشة */
+        .popup-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(2, 7, 13, 0.85); backdrop-filter: blur(8px); z-index: 1000;
+            align-items: center; justify-content: center; opacity: 0;
+        }
+        .popup-overlay.popup-open { display: flex; opacity: 1; }
         
-        .form-control {
-            width: 100%;
-            padding: 12px 16px;
-            background: var(--bg-dark);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            color: white;
-            font-size: 14px;
-            transition: 0.3s;
+        .popup-box {
+            background: linear-gradient(180deg, rgba(4, 22, 39, 0.9) 0%, rgba(2, 11, 20, 0.95) 100%);
+            border: 2px solid #00fff0; padding: 30px 20px; border-radius: 24px;
+            max-width: 440px; width: 90%; text-align: center; box-shadow: 0 0 40px rgba(0, 255, 240, 0.3);
+            transform: scale(0.8);
         }
-        .form-control:focus { border-color: var(--primary); outline: none; }
+        .popup-overlay.popup-open .popup-box { transform: scale(1); }
 
-        .btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            width: 100%;
-            transition: 0.3s;
+        .popup-title { font-size: 26px; color: #00ffaa; text-shadow: 0 0 10px rgba(0,255,170,0.3); }
+        .popup-avatar { font-size: 70px; margin: 15px 0; animation: floatAv 2s ease-in-out infinite alternate; }
+        @keyframes floatAv { from { transform: translateY(0px); } to { transform: translateY(-8px); } }
+
+        /* النوافذ المخصصة للمسؤول المقفلة */
+        .admin-modal-box {
+            display: none; background: rgba(20, 5, 5, 0.95); border: 2px solid #ff4444;
+            border-radius: 20px; padding: 25px; margin-top: 25px; box-shadow: 0 0 30px rgba(255,68,68,0.2);
         }
-        .btn:hover { background: var(--primary-hover); }
-        .btn-success { background: var(--success); }
-        .btn-danger { background: var(--danger); }
 
-        .table-responsive { width: 100%; overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; text-align: right; }
-        th, td { padding: 14px 18px; border-bottom: 1px solid var(--border); font-size: 14px; }
-        th { background: var(--bg-dark); color: var(--text-muted); font-weight: 600; }
-        tr:hover { background: rgba(255, 255, 255, 0.02); }
-
-        .badge { padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
-        .badge-tech { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
-        .badge-const { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
-        .badge-food { background: rgba(16, 185, 129, 0.2); color: #34d399; }
-
-        .alert { padding: 15px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; display: none; z-index: 10000; position: fixed; top: 25px; left: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
-        .alert-danger { background: #451a1a; color: #f87171; border: 1px solid var(--danger); }
-        .alert-success { background: #143525; color: #34d399; border: 1px solid var(--success); }
+        #anti-bot-popup { display: none; background: #d50000; color: white; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer; }
     </style>
 </head>
 <body>
 
-    <div id="systemAlert" class="alert alert-danger"></div>
-    <div id="systemSuccess" class="alert alert-success"></div>
+    <canvas id="particles-canvas"></canvas>
 
-    <div class="login-screen" id="loginScreen">
-        <div class="snow-overlay"></div>
-        <div class="login-card">
-            <div class="login-brand">
-                <div class="hexagon-logo">H</div>
-                <span>Company</span>
+    <div id="auth-screen" class="screen active" style="max-width: 550px;">
+        <h1>🔐 تسجيل دخول السيبراني</h1>
+        <input type="text" id="username" placeholder="👤 اسم المستخدم"><br>
+        <input type="password" id="password" placeholder="🔑 كلمة المرور"><br>
+        <div style="margin-top: 15px;">
+            <button onclick="register()">إنشاء حساب</button>
+            <button onclick="login()">دخول الحساب</button>
+        </div>
+        <hr style="margin: 25px 0; border: 1px solid rgba(0, 95, 135, 0.2);">
+        <textarea id="import-code" placeholder="قم بلصق كود حساب صديقك هنا..." style="padding:10px; font-size:13px; height:60px;"></textarea><br>
+        <button onclick="importSharedAccount()" style="background: #00ffaa; margin-top: 10px;">📥 حقن حساب الصاحب فورا</button>
+    </div>
+
+    <div id="game-screen" class="screen">
+        
+        <div class="settings-container">
+            <button class="settings-btn" onclick="toggleSettingsMenu(event)">⚙️</button>
+            <div id="settings-menu" class="settings-dropdown">
+                <button onclick="playerGetShareCode()">📤 استخراج كود الحساب لصاحبك</button>
+                <button onclick="logout()" style="color: #ff4444;">🚪 تسجيل خروج</button>
             </div>
-            <p class="login-subtitle">بوابة الدخول الموحدة للمشاريع والأنظمة الكبرى</p>
+        </div>
 
-            <div class="auth-tabs">
-                <button class="auth-tab-btn active" id="tabLogin" onclick="switchAuthMode('login')">تسجيل الدخول</button>
-                <button class="auth-tab-btn" id="tabRegister" onclick="switchAuthMode('register')">إنشاء حساب جديد</button>
+        <div class="stats-bar">
+            <div>👤 اللاعب: <span id="user-display" style="color:#00fff0;">-</span></div>
+            <div>💰 الكاش: <span id="coins-display" style="color:#ffaa00;">0</span></div>
+            <div>⚡ القوة الفعالة: <span id="power-display" style="color:#00ff66;">0</span></div>
+        </div>
+
+        <div id="admin-output-zone" style="display: none; background: rgba(4, 16, 27, 0.8); padding: 15px; border-radius: 14px; border: 1px solid #00fff0; margin-bottom: 20px;">
+            <p style="color: #00fff0; font-weight: bold;">🔓 كود المشاركة الآمن لصديقك جاهز:</p>
+            <textarea id="admin-share-text" readonly style="width: 95%; height: 60px; color: #ffaa00;" onclick="this.select()"></textarea>
+            <br><button onclick="document.getElementById('admin-output-zone').style.display='none'" style="margin-top:5px; padding:4px 10px; font-size:12px;">إغلاق</button>
+        </div>
+
+        <div class="game-layout">
+            
+            <div class="section-box">
+                <h2>مركز التجميع والتحصيل المركزي 🌀</h2>
+                <div class="energy-container"><div id="energy-bar" class="energy-bar"></div></div>
+                <div style="font-size: 13px; color: #8ba2b5;">الطاقة الحالية: <span id="energy-text">100</span> / <span id="max-energy-text">100</span></div>
+
+                <div id="click-target" class="click-cyber-btn" onclick="handlePlayerClick()">اضغط للتجميع</div>
+                <div id="anti-bot-popup" onclick="resetAntiBot()">⚠️ رصد نقرات سريعة! اضغط هنا لفك الحظر ⚠️</div>
+                <p id="cheat-alert" style="color: #ff4444; font-size:13px; min-height: 18px;"></p>
+
+                <hr style="border: none; border-top: 1px solid rgba(0, 255, 240, 0.1); margin: 5px 0;">
+
+                <h2>🥚 متجر البيض الموسع (6 بيضات متدرجة)</h2>
+                <div class="eggs-vertical-list">
+                    <div class="egg-item-card">
+                        <div class="egg-info"><h3>🥚 البيضة العادية</h3><p>السعر: 1,000 💰</p></div>
+                        <button onclick="buyEgg('starter')">شراء</button>
+                    </div>
+                    <div class="egg-item-card">
+                        <div class="egg-info"><h3>🔥 بيضة الأساطير</h3><p>السعر: 20,000 💰</p></div>
+                        <button onclick="buyEgg('legendary')">شراء</button>
+                    </div>
+                    <div class="egg-item-card">
+                        <div class="egg-info"><h3>🌀 بيضة الأبعاد</h3><p>السعر: 150,000 💰</p></div>
+                        <button onclick="buyEgg('dimension')">شراء</button>
+                    </div>
+                    <div class="egg-item-card">
+                        <div class="egg-info"><h3>⚔️ بيضة الأبطال</h3><p>السعر: 1,000,000 💰</p></div>
+                        <button onclick="buyEgg('heroes')">شراء</button>
+                    </div>
+                    <div class="egg-item-card">
+                        <div class="egg-info"><h3>🔱 بيضة الآلهة</h3><p>السعر: 10,000,000 💰</p></div>
+                        <button onclick="buyEgg('gods')">شراء</button>
+                    </div>
+                    <div class="egg-item-card" style="border-color: #ff0055;">
+                        <div class="egg-info"><h3>👑 بيضة الأباطرة الملكية</h3><p>السعر: 50,000,000 💰</p></div>
+                        <button onclick="buyEgg('emperors')">شراء</button>
+                    </div>
+                </div>
             </div>
 
-            <form id="authForm" onsubmit="handleAuthSubmit(event)">
-                <div class="input-group">
-                    <label id="emailLabel">البريد الإلكتروني للشركة</label>
-                    <input type="email" id="authEmail" class="input-field" placeholder="username@company.com" required>
+            <div class="section-box">
+                <div class="tabs-header">
+                    <button id="btn-tab-inventory" class="tab-btn tab-active" onclick="switchGameTab('inventory')">🎒 زر حقيبة الحيوانات (Inventory)</button>
+                    <button id="btn-tab-trade" class="tab-btn" onclick="switchGameTab('trade')">🤝 زر المقايضات الفورية</button>
                 </div>
-                <div class="input-group">
-                    <label>كلمة المرور المشفرة</label>
-                    <input type="password" id="authPassword" class="input-field" placeholder="••••••••" required>
+
+                <div id="tab-inventory-content" class="tab-content content-active">
+                    <p style="font-size:13px; color:#ffaa00; text-align:right;">💡 اضغط على أي حيوان لبيعه مفرداً والحصول على قيمته كاش!</p>
+                    <div class="grid-list" id="inventory-list"></div>
                 </div>
-                <div class="input-group" id="confirmPasswordGroup" style="display: none;">
-                    <label>تأكيد كلمة المرور</label>
-                    <input type="password" id="authConfirmPassword" class="input-field" placeholder="••••••••">
+
+                <div id="tab-trade-content" class="tab-content">
+                    <div style="background:rgba(2,11,20,0.4); padding:20px; border-radius:14px; border:1px solid rgba(0, 255, 240, 0.1);">
+                        <div id="trade-content"><p style="color:#8ba2b5;">في انتظار بث صفقات البوتات التلقائية...</p></div>
+                        <div id="trade-actions" style="display: none; margin-top: 15px;">
+                            <button onclick="acceptTrade()" style="background:#00ffaa; color:#020b14; padding:6px 20px;">قبول العرض ✅</button>
+                            <button onclick="rejectTrade()" style="background:#ff4444; color:white; padding:6px 20px;">رفض العرض ❌</button>
+                        </div>
+                    </div>
                 </div>
+
+                <hr style="border: none; border-top: 1px solid rgba(0, 255, 240, 0.1); margin: 5px 0;">
                 
-                <button type="submit" class="btn" id="authSubmitBtn" style="padding: 14px; font-size: 15px; margin-top: 10px;">
-                    <i class="fa-solid fa-right-to-bracket"></i> الدخول الآمن للنظام
-                </button>
-            </form>
+                <h2>🧬 ترقيات الدعم والتحسين للسيستم</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-height: 150px; overflow-y:auto;">
+                    <button id="upgrade-double" onclick="buyUpgrade('double')" style="font-size:11px; padding:8px;">💰 مضاعف (مستوى <span id="lvl-double">0</span>)</button>
+                    <button id="upgrade-energy" onclick="buyUpgrade('energy')" style="font-size:11px; padding:8px;">⚡ شحن (مستوى <span id="lvl-energy">0</span>)</button>
+                    <button id="upgrade-luck" onclick="buyUpgrade('luck')" style="font-size:11px; padding:8px;">🍀 حظ (مستوى <span id="lvl-luck">0</span>)</button>
+                    <button id="upgrade-trade" onclick="buyUpgrade('trade')" style="font-size:11px; padding:8px;">🤖 بوتات (مستوى <span id="lvl-trade">0</span>)</button>
+                    <button id="upgrade-maxenergy" onclick="buyUpgrade('maxenergy')" style="font-size:11px; padding:8px;">🔋 سعة (مستوى <span id="lvl-maxenergy">0</span>)</button>
+                    <button id="upgrade-auto" onclick="buyUpgrade('auto')" style="font-size:11px; padding:8px;">🏦 تلقائي (مستوى <span id="lvl-auto">0</span>)</button>
+                </div>
+            </div>
 
-            <div class="separator">أو تسجيل الدخول السريع عبر المؤسسات</div>
+        </div>
 
-            <div class="social-login">
-                <button class="social-btn" onclick="quickLogin('Google')"><i class="fa-brands fa-google" style="color: #ea4335;"></i> الدخول عبر Google Workspace</button>
-                <button class="social-btn" onclick="quickLogin('Microsoft')"><i class="fa-brands fa-microsoft" style="color: #00a4ef;"></i> الدخول عبر Azure Active Directory</button>
+        <hr style="margin: 30px 0; border: 1px solid rgba(0, 255, 240, 0.1);">
+        <button onclick="toggleAdminPanel()" style="background:rgba(255,68,68,0.15); border:1px solid #ff4444; width:100%; color:#ff8888; font-size:16px; padding:8px;">🛡️ لوحة التحكم الإدارية للمسؤول الرئيسي</button>
+        
+        <div id="admin-panel-box" class="admin-modal-box">
+            <h3 style="color:#ff4444; margin-bottom:15px; text-align:center;">🔓 خيارات حقن وتصفير الخادم الفورية</h3>
+            <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+                <button onclick="adminGiveCoins(500000)" style="background:#1b5e20; color:white;">💰 حقن الحساب المفتوح بـ +500,000 كاش</button>
+                <button onclick="adminResetBan()" style="background:#0288d1; color:white;">🛡️ مسح عداد الباند وفك الحظر التلقائي</button>
             </div>
         </div>
     </div>
 
-
-    <div class="main-app-content" id="mainApp">
-        <header>
-            <h1><i class="fa-solid fa-building-shield"></i> لوحة الرقابة العامة الفاخرة لشركة Company</h1>
-            <div style="font-size: 14px; color: var(--text-muted); display: flex; align-items: center; gap: 15px;">
-                <div><i class="fa-regular fa-calendar"></i> <span id="currentDate"></span></div>
-                <button onclick="logout()" class="btn btn-danger" style="padding: 6px 12px; font-size:12px; width:auto;"><i class="fa-solid fa-power-off"></i> خروج</button>
-            </div>
-        </header>
-
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-info">
-                    <h3>إجمالي الكادر البشري</h3>
-                    <p id="totalEmployees">3</p>
-                </div>
-                <i class="fa-solid fa-users"></i>
-            </div>
-            <div class="stat-card success">
-                <div class="stat-info">
-                    <h3>الشركات والقطاعات</h3>
-                    <p>3</p>
-                </div>
-                <i class="fa-solid fa-chart-pie"></i>
-            </div>
-            <div class="stat-card warning">
-                <div class="stat-info">
-                    <h3>المشاريع والمهام الجارية</h3>
-                    <p id="activeProjectsCount">3</p>
-                </div>
-                <i class="fa-solid fa-list-check"></i>
-            </div>
-            <div class="stat-card danger">
-                <div class="stat-info">
-                    <h3>الكتلة النقدية للرواتب</h3>
-                    <p id="totalSalariesCost">4,450$</p>
-                </div>
-                <i class="fa-solid fa-money-bill-wave"></i>
-            </div>
+    <div id="reward-popup" class="popup-overlay">
+        <div class="popup-box">
+            <h2 class="popup-title">🎉 تـهـانـيـنـا! 🎉</h2>
+            <p style="font-size: 17px; margin-top:5px;">لقد نجحت في تفقيس الكائن البحري الجديد!</p>
+            <div id="popup-pet-avatar" class="popup-avatar">🐱</div>
+            <p style="font-size: 22px; font-weight: bold;" id="popup-pet-congrats">مبروك! لقد حصلت على اسم الحيوان</p>
+            <p style="font-size: 15px; margin: 15px 0;" id="popup-pet-details">الندرة والقوة</p>
+            <button onclick="closeRewardPopup()" style="width: 70%; background: linear-gradient(45deg, #00ffaa, #00fff0); color: #020b14; font-size: 17px; padding: 10px;">تأكيد وموافق</button>
         </div>
+    </div>
 
-        <div class="tabs">
-            <button class="tab-btn active" onclick="switchTab('employees-tab')"><i class="fa-solid fa-user-tie"></i> الهياكل وإدارة الموظفين</button>
-            <button class="tab-btn" onclick="switchTab('salaries-tab')"><i class="fa-solid fa-wallet"></i> تدفقات الرواتب والحسابات</button>
-            <button class="tab-btn" onclick="switchTab('attendance-tab')"><i class="fa-solid fa-user-clock"></i> منصة الحضور الذكية</button>
-            <button class="tab-btn" onclick="switchTab('projects-tab')"><i class="fa-solid fa-diagram-project"></i> جدولة وإسناد المشاريع الكبرى</button>
-        </div>
-
-        <div id="employees-tab" class="tab-content active">
-            <div class="grid-2">
-                <div>
-                    <h2><i class="fa-solid fa-user-plus"></i> تعيين وتضمين موظف جديد</h2>
-                    <form id="employeeForm" onsubmit="addEmployee(event)">
-                        <div class="form-group">
-                            <label>الاسم الرباعي للموظف (يمنع تكراره تماماً)</label>
-                            <input type="text" id="empName" class="form-control" placeholder="مثال: مصطفى أحمد السامرائي" required>
-                        </div>
-                        <div class="grid-2" style="grid-template-columns: 1fr 1fr; gap: 10px; padding:0; margin-bottom:20px;">
-                            <div class="form-group" style="margin:0;">
-                                <label>القطاع / الشركة التابعة</label>
-                                <select id="empCompany" class="form-control" required>
-                                    <option value="سابك للحلول البرمجية">شركة سابك البرمجية</option>
-                                    <option value="الهيكل العالمي للمقاولات">الهيكل العالمي للمقاولات</option>
-                                    <option value="مصانع الفاخر الغذائية">مصانع الفاخر الغذائية</option>
-                                </select>
-                            </div>
-                            <div class="form-group" style="margin:0;">
-                                <label>الأجر الأساسي بالشهر ($)</label>
-                                <input type="number" id="empSalary" class="form-control" placeholder="1500" required>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label>المسمى والمسؤولية الوظيفية</label>
-                            <input type="text" id="empRole" class="form-control" placeholder="مثال: مهندس شبكات أقدم، خبير جودة..." required>
-                        </div>
-                        <button type="submit" class="btn"><i class="fa-solid fa-check-double"></i> المصادقة وحفظ الموظف في السجلات</button>
-                    </form>
-                </div>
-                <div>
-                    <h2><i class="fa-solid fa-folder-tree"></i> السجل المركزي لبيانات الموظفين</h2>
-                    <div class="table-responsive">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>الاسم الكامل</th>
-                                    <th>الشركة والقطاع</th>
-                                    <th>الراتب</th>
-                                    <th>الوظيفة</th>
-                                    <th>الإجراء</th>
-                                </tr>
-                            </thead>
-                            <tbody id="employeesTableBody"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div id="salaries-tab" class="tab-content">
-            <h2><i class="fa-solid fa-sack-dollar"></i> كشوفات الحسابات المتقدمة والمكافآت والاستقطاع</h2>
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>الاسم</th>
-                            <th>المرتب الثابت</th>
-                            <th>البدلات والحوافز ($)</th>
-                            <th>الاستقطاع والجزاء المالي ($)</th>
-                            <th>صافي الأجر المستحق</th>
-                            <th>الحالة والاعتماد</th>
-                        </tr>
-                    </thead>
-                    <tbody id="salariesTableBody"></tbody>
-                </table>
-            </div>
-        </div>
-
-        <div id="attendance-tab" class="tab-content">
-            <h2><i class="fa-solid fa-shield-halved"></i> المنظومة الرقمية لرصد الحضور والغياب اليومي</h2>
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>الموظف الكادر</th>
-                            <th>الشركة المسجل عليها</th>
-                            <th>الحالة الراهنة</th>
-                            <th>ميعاد الحضور الرسمي</th>
-                            <th>تعديل فوري للوضعية</th>
-                        </tr>
-                    </thead>
-                    <tbody id="attendanceTableBody"></tbody>
-                </table>
-            </div>
-        </div>
-
-        <div id="projects-tab" class="tab-content">
-            <div class="grid-2">
-                <div>
-                    <h2><i class="fa-solid fa-file-signature"></i> إنشاء وتكليف بمشروع استراتيجي</h2>
-                    <form id="projectForm" onsubmit="addProject(event)">
-                        <div class="form-group">
-                            <label>موضوع وعنوان المهمة الكبرى</label>
-                            <input type="text" id="projTitle" class="form-control" placeholder="مثال: هندسة البنية التحتية، إطلاق المنصة" required>
-                        </div>
-                        <div class="form-group">
-                            <label>الموظف المسؤول والمخول بالتنفيذ</label>
-                            <select id="projAssignee" class="form-control" required></select>
-                        </div>
-                        <div class="form-group">
-                            <label>درجة خطورة وأولوية التنفيذ</label>
-                            <select id="projPriority" class="form-control">
-                                <option value="حرجة للغاية">حرجة للغاية 🔥</option>
-                                <option value="متوسطة">متوسطة الأهمية 🛡️</option>
-                                <option value="اعتيادية">اعتيادية جدولة 🧾</option>
-                            </select>
-                        </div>
-                        <button type="submit" class="btn btn-success"><i class="fa-solid fa-circle-plus"></i> تعميد ونشر المشروع للموظف</button>
-                    </form>
-                </div>
-                <div>
-                    <h2><i class="fa-solid fa-bars-staggered"></i> جرد ومتابعة مراحل إنجاز المشاريع</h2>
-                    <div class="table-responsive">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>المشروع / الملف</th>
-                                    <th>المشرف المنفذ</th>
-                                    <th>الأولوية</th>
-                                    <th>حالة المسار الحالي</th>
-                                </tr>
-                            </thead>
-                            <tbody id="projectsTableBody"></tbody>
-                        </table>
-                    </div>
-                </div>
+    <div id="sell-popup" class="popup-overlay">
+        <div class="popup-box" style="border-color: #ffaa00; box-shadow: 0 0 40px rgba(255,170,0,0.3);">
+            <h2 class="popup-title" style="color:#ffaa00;">🔁 صفقة تسييل فردية 🔁</h2>
+            <p style="font-size: 17px; margin-top:5px;">هل أنت متأكد تماماً من رغبتك في تصفية الكائن المحدد؟</p>
+            <div id="sell-pet-avatar" class="popup-avatar">🐈</div>
+            <p style="font-size: 20px; font-weight: bold; color:#fff;" id="sell-pet-name">اسم الحيوان</p>
+            <p style="font-size: 18px; margin: 15px 0; color:#00ffaa;">القيمة المستردة فوراً: <span id="sell-pet-payout">0</span> 💰</p>
+            <div style="display:flex; gap:10px; justify-content:center;">
+                <button onclick="executeSingleSell()" style="background:#ffaa00; color:#020b14; flex:1;">تأكيد البيع ✅</button>
+                <button onclick="closeSellPopup()" style="background:rgba(255,255,255,0.1); color:white; flex:1;">إلغاء ❌</button>
             </div>
         </div>
     </div>
 
     <script>
-        let currentAuthMode = 'login';
+        // محرك الجزيئات السائلة في الخلفية
+        const canvas = document.getElementById('particles-canvas'); const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeCanvas); resizeCanvas();
 
-        // قاعدة البيانات المركزية الافتراضية للشركة
-        let employees = [
-            { id: 1, name: "علي ناصر", company: "سابك للحلول البرمجية", salary: 1500, role: "Full-Stack Developer", bonus: 150, deduct: 0, status: "حاضر", time: "08:15 AM" },
-            { id: 2, name: "حسين محمد", company: "الهيكل العالمي للمقاولات", salary: 1250, role: "مهندس مدني موقع", bonus: 0, deduct: 50, status: "غائب", time: "-" },
-            { id: 3, name: "مصطفى أحمد", company: "مصانع الفاخر الغذائية", salary: 1700, role: "مدير خط إنتاج", bonus: 200, deduct: 0, status: "حاضر", time: "08:30 AM" }
-        ];
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1; this.speedX = Math.random() * 0.4 - 0.2; this.speedY = Math.random() * -0.6 - 0.2;
+                this.color = `rgba(0, ${Math.floor(Math.random()*150)+105}, ${Math.floor(Math.random()*50)+205}, ${Math.random()*0.3 + 0.2})`;
+            }
+            update() { this.x += this.speedX; this.y += this.speedY; if (this.y < 0) { this.y = canvas.height; this.x = Math.random() * canvas.width; } }
+            draw() { ctx.fillStyle = this.color; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); }
+        }
+        function initParticles() { for (let i = 0; i < 55; i++) particlesArray.push(new Particle()); }
+        function animateParticles() { ctx.clearRect(0, 0, canvas.width, canvas.height); for (let i = 0; i < particlesArray.length; i++) { particlesArray[i].update(); particlesArray[i].draw(); } requestAnimationFrame(animateParticles); }
+        initParticles(); animateParticles();
 
-        let projects = [
-            { id: 1, title: "تطوير البرمجيات والأنظمة الداخلي", assignee: "علي ناصر", priority: "حرجة للغاية", status: "قيد التنفيذ" },
-            { id: 2, title: "الهيكل الأساسي والصبة للموقع ج", assignee: "حسين محمد", priority: "متوسطة الأهمية", status: "متوقف مؤقتاً" },
-            { id: 3, title: "أتمتة الفاخر لخطوط التعبئة والتغليف", assignee: "مصطفى أحمد", priority: "حرجة للغاية", status: "تم الإنجاز" }
-        ];
-
-        window.onload = function() {
-            const dateObj = new Date();
-            document.getElementById('currentDate').innerText = dateObj.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-            renderAll();
+        // قاعدة بيانات الـ 6 بيضات والحيوانات المحدثة
+        const PET_DATABASE = {
+            img_0: { name: "القط المقنع الأساسي", rarity: "ضعيف", power: 1, avatar: "🐱" },
+            img_1: { name: "السلحفاة المائية المبتدئة", rarity: "ضعيف", power: 3, avatar: "🐢" },
+            img_2: { name: "قط الحظ الأخضر", rarity: "نادر", power: 10, avatar: "🐈" },
+            img_3: { name: "الأخطبوط النيوني المشع", rarity: "نادر", power: 25, avatar: "🐙" },
+            img_4: { name: "السمكة الذهبية العملاقة", rarity: "خرافي", power: 75, avatar: "🐟" },
+            img_5: { name: "القط الغاضب القاتل", rarity: "خرافي", power: 150, avatar: "🦁" },
+            img_6: { name: "قنديل بحر الأبعاد المضيء", rarity: "خرافي", power: 450, avatar: "🪼" },
+            img_7: { name: "دولفين الفضاء البلوري", rarity: "سيكرت", power: 1200, avatar: "🐬" },
+            img_8: { name: "صندوق الكنز الحي المتألق", rarity: "سيكرت", power: 2500, avatar: "📦" },
+            img_9: { name: "القرش المدرع المحارب", rarity: "سيكرت", power: 8000, avatar: "🦈" },
+            img_10: { name: "تنين السيبراني الصاعق", rarity: "أساطير", power: 18000, avatar: "🐉" },
+            img_11: { name: "حارس الأعماق الأسطوري الكراكين", rarity: "أساطير", power: 35000, avatar: "🦑" },
+            img_12: { name: "الحوت الإلهي الحكيم الروحاني", rarity: "أساطير", power: 65000, avatar: "🐳" },
+            img_13: { name: "إمبراطور السيان البحري الأسمى", rarity: "أساطير", power: 150000, avatar: "🔱" },
+            img_14: { name: "نيون ميكي الشبح الخفي", rarity: "أساطير", power: 300000, avatar: "🦇" }
         };
 
-        // التبديل الاحترافي في شاشة الدخول بين تسجيل جديد ودخول
-        function switchAuthMode(mode) {
-            currentAuthMode = mode;
-            document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
-            document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
-            document.getElementById('confirmPasswordGroup').style.display = mode === 'register' ? 'block' : 'none';
-            document.getElementById('authSubmitBtn').innerHTML = mode === 'login' ? 
-                '<i class="fa-solid fa-right-to-bracket"></i> الدخول الآمن للنظام' : 
-                '<i class="fa-solid fa-user-plus"></i> تسجيل الحساب وتفعيله';
-        }
+        const EGG_CHANCES = {
+            starter: [{ pet: 'img_0', chance: 60 }, { pet: 'img_1', chance: 32 }, { pet: 'img_2', chance: 8 }],
+            legendary: [{ pet: 'img_2', chance: 50 }, { pet: 'img_3', chance: 35 }, { pet: 'img_4', chance: 12 }, { pet: 'img_5', chance: 3 }],
+            dimension: [{ pet: 'img_4', chance: 55 }, { pet: 'img_5', chance: 30 }, { pet: 'img_6', chance: 12 }, { pet: 'img_7', chance: 3 }],
+            heroes: [{ pet: 'img_6', chance: 60 }, { pet: 'img_8', chance: 28 }, { pet: 'img_9', chance: 10 }, { pet: 'img_10', chance: 2 }],
+            gods: [{ pet: 'img_9', chance: 50 }, { pet: 'img_10', chance: 35 }, { pet: 'img_11', chance: 12 }, { pet: 'img_12', chance: 3 }],
+            emperors: [{ pet: 'img_11', chance: 55 }, { pet: 'img_12', chance: 30 }, { pet: 'img_13', chance: 12 }, { pet: 'img_14', chance: 3 }]
+        };
 
-        // معالجة الضغط على زر الدخول / التسجيل
-        function handleAuthSubmit(e) {
-            e.preventDefault();
-            let email = document.getElementById('authEmail').value;
-            let pass = document.getElementById('authPassword').value;
-            
-            if (currentAuthMode === 'register') {
-                let confirmPass = document.getElementById('authConfirmPassword').value;
-                if (pass !== confirmPass) {
-                    showNotification('danger', 'خطأ: كلمات المرور غير متطابقة!');
-                    return;
-                }
-                showNotification('success', 'تم إنشاء وتعميد حسابك الجديد في المؤسسة بنجاح، جاري تحويلك.');
+        let currentUser = null;
+        let userData = { coins: 1000, pets: [], upgrades: { double: 0, energy: 0, luck: 0, trade: 0, maxenergy: 0, auto: 0, shield: 0 } };
+        let currentEnergy = 100; let isBanned = false; let lastClickTime = 0; let clickViolations = 0;
+        let isAdminAuthenticated = false; const CORRECT_PIN = "4041919";
+        
+        let petIndexToSell = null; // متغير لحفظ الحيوان المحدد للبيع الفردي
+
+        window.onclick = function(e) { if (!e.target.matches('.settings-btn')) { let d = document.getElementById('settings-menu'); if (d) d.style.display = 'none'; } }
+        function toggleSettingsMenu(e) { e.stopPropagation(); let d = document.getElementById('settings-menu'); d.style.display = (d.style.display === 'block') ? 'none' : 'block'; }
+
+        // نظام تبديل التبويبات الفوري للحقيبة والمقايضة
+        function switchGameTab(tabName) {
+            document.getElementById('btn-tab-inventory').classList.remove('tab-active');
+            document.getElementById('btn-tab-trade').classList.remove('tab-active');
+            document.getElementById('tab-inventory-content').classList.remove('content-active');
+            document.getElementById('tab-trade-content').classList.remove('content-active');
+
+            if (tabName === 'inventory') {
+                document.getElementById('btn-tab-inventory').classList.add('tab-active');
+                document.getElementById('tab-inventory-content').classList.add('content-active');
             } else {
-                showNotification('success', 'تمت المصادقة الأمنية الرقمية بنجاح. مرحباً بك في Company.');
+                document.getElementById('btn-tab-trade').classList.add('tab-active');
+                document.getElementById('tab-trade-content').classList.add('content-active');
             }
-
-            // حركات الإخفاء الفخمة والانتقال للبرنامج
-            setTimeout(() => {
-                let screen = document.getElementById('loginScreen');
-                let app = document.getElementById('mainApp');
-                screen.style.opacity = '0';
-                screen.style.visibility = 'hidden';
-                app.style.display = 'block';
-                setTimeout(() => {
-                    app.style.opacity = '1';
-                    app.style.transform = 'translateY(0)';
-                }, 50);
-            }, 1000);
         }
 
-        // تسجيل الدخول السريع للمؤسسات
-        function quickLogin(provider) {
-            showNotification('success', `تم الاتصال والتحقق الآمن عبر خوادم ${provider} بنجاح.`);
-            switchAuthMode('login');
-            document.getElementById('authEmail').value = "admin@company.com";
-            document.getElementById('authPassword').value = "•••••••••";
-            setTimeout(() => { handleAuthSubmit({ preventDefault: function(){} }); }, 800);
+        setInterval(() => {
+            if (currentUser && !isBanned) {
+                let maxEnergy = 100 + (userData.upgrades.maxenergy * 25);
+                let rechargeRate = 3 + (userData.upgrades.energy * 2);
+                currentEnergy = Math.min(maxEnergy, currentEnergy + rechargeRate);
+                let idleIncome = userData.upgrades.auto * 20;
+                if (idleIncome > 0) userData.coins += idleIncome;
+                updateUI(); saveData();
+            }
+        }, 1000);
+
+        function register() {
+            let user = document.getElementById('username').value.trim(); let pass = document.getElementById('password').value.trim();
+            if(!user || !pass) return alert("الرجاء ملء كافة الحقول!");
+            if(localStorage.getItem("glass_user_" + user)) return alert("اسم الحساب مأخوذ مسبقاً!");
+            let account = { password: pass, data: { coins: 1000, pets: [], upgrades: { double: 0, energy: 0, luck: 0, trade: 0, maxenergy: 0, auto: 0, shield: 0 } } };
+            localStorage.setItem("glass_user_" + user, JSON.stringify(account)); alert("تم إنشاء الحساب الإمبراطوري بنجاح!");
         }
 
-        // تسجيل الخروج والعودة للشاشة الفخمة
-        function logout() {
-            let screen = document.getElementById('loginScreen');
-            let app = document.getElementById('mainApp');
-            app.style.opacity = '0';
-            app.style.transform = 'translateY(20px)';
-            setTimeout(() => {
-                app.style.display = 'none';
-                screen.style.visibility = 'visible';
-                screen.style.opacity = '1';
-                document.getElementById('authForm').reset();
-                switchAuthMode('login');
-            }, 600);
-        }
-
-        // تبديل أقسام البرنامج الداخلي
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
-            event.currentTarget.classList.add('active');
-        }
-
-        // دالة بناء وعرض البيانات بالكامل داخل الجداول والعدادات
-        function renderAll() {
-            document.getElementById('totalEmployees').innerText = employees.length;
-            document.getElementById('activeProjectsCount').innerText = projects.length;
+        function login() {
+            let user = document.getElementById('username').value.trim(); let pass = document.getElementById('password').value.trim();
+            let account = localStorage.getItem("glass_user_" + user);
+            if(!account) return alert("الحساب غير موجود بالخادم!"); account = JSON.parse(account);
+            if(account.password !== pass) return alert("خطأ في كلمة المرور المكتوبة!");
             
-            let totalCost = employees.reduce((sum, emp) => sum + (Number(emp.salary) + Number(emp.bonus) - Number(emp.deduct)), 0);
-            document.getElementById('totalSalariesCost').innerText = totalCost.toLocaleString() + "$";
-
-            // بناء سجل الموظفين الكلي
-            let empHtml = "";
-            employees.forEach(emp => {
-                let badgeClass = emp.company.includes("سابك") ? "badge-tech" : (emp.company.includes("الهيكل") ? "badge-const" : "badge-food");
-                empHtml += `
-                    <tr>
-                        <td><strong>${emp.name}</strong></td>
-                        <td><span class="badge ${badgeClass}">${emp.company}</span></td>
-                        <td>${emp.salary}$</td>
-                        <td>${emp.role}</td>
-                        <td><button onclick="deleteEmployee(${emp.id})" class="btn btn-danger" style="padding: 4px 8px; font-size:12px; width:auto;"><i class="fa-solid fa-trash"></i></button></td>
-                    </tr>
-                `;
-            });
-            document.getElementById('employeesTableBody').innerHTML = empHtml;
-
-            // كشف تدفقات الرواتب والحسابات المطور
-            let salHtml = "";
-            employees.forEach(emp => {
-                let net = Number(emp.salary) + Number(emp.bonus) - Number(emp.deduct);
-                salHtml += `
-                    <tr>
-                        <td>${emp.name}</td>
-                        <td>${emp.salary}$</td>
-                        <td><input type="number" value="${emp.bonus}" onchange="updateFinance(${emp.id}, 'bonus', this.value)" style="width:75px; background:#0f172a; color:white; border:1px solid #334155; padding:4px; text-align:center; border-radius:4px;">$</td>
-                        <td><input type="number" value="${emp.deduct}" onchange="updateFinance(${emp.id}, 'deduct', this.value)" style="width:75px; background:#0f172a; color:white; border:1px solid #334155; padding:4px; text-align:center; border-radius:4px;">$</td>
-                        <td style="color:#10b981; font-weight:bold;">${net}$</td>
-                        <td><button onclick="showNotification('success', 'تم اعتماد وصرف الحوالة المالية للموظف ${emp.name} وصافي المبلغ هو: ${net}$') " class="btn btn-success" style="padding: 4px 10px; font-size:12px; width:auto;">اعتماد فوري</button></td>
-                    </tr>
-                `;
-            });
-            document.getElementById('salariesTableBody').innerHTML = salHtml;
-
-            // كشف الحضور الرقمي اليومي
-            let attHtml = "";
-            employees.forEach(emp => {
-                attHtml += `
-                    <tr>
-                        <td>${emp.name}</td>
-                        <td>${emp.company}</td>
-                        <td><span style="color: ${emp.status==='حاضر'?'#10b981':'#ef4444'}; font-weight:bold;">${emp.status}</span></td>
-                        <td>${emp.time}</td>
-                        <td>
-                            <button onclick="toggleAttendance(${emp.id}, 'حاضر')" class="btn btn-success" style="padding:4px 8px; font-size:11px; width:auto; margin-left:3px;">حاضر</button>
-                            <button onclick="toggleAttendance(${emp.id}, 'غائب')" class="btn btn-danger" style="padding:4px 8px; font-size:11px; width:auto;">غائب</button>
-                        </td>
-                    </tr>
-                `;
-            });
-            document.getElementById('attendanceTableBody').innerHTML = attHtml;
-
-            // تحديث منسدلة المشاريع
-            let selectOptions = "";
-            employees.forEach(emp => { selectOptions += `<option value="${emp.name}">${emp.name}</option>`; });
-            document.getElementById('projAssignee').innerHTML = selectOptions;
-
-            // إدارة المشاريع الكبرى
-            let projHtml = "";
-            projects.forEach(p => {
-                projHtml += `
-                    <tr>
-                        <td><strong>${p.title}</strong></td>
-                        <td>${p.assignee}</td>
-                        <td>${p.priority}</td>
-                        <td>
-                            <select onchange="updateProjectStatus(${p.id}, this.value)" style="background:#0f172a; color:white; border:1px solid #334155; padding:4px; border-radius:4px; font-size:13px;">
-                                <option value="قيد التنفيذ" ${p.status==='قيد التنفيذ'?'selected':''}>قيد التنفيذ ⚙️</option>
-                                <option value="متوقف مؤقتاً" ${p.status==='متوقف مؤقتاً'?'selected':''}>متوقف مؤقتاً ⚠️</option>
-                                <option value="تم الإنجاز" ${p.status==='تم الإنجاز'?'selected':''}>تم الإنجاز ✅</option>
-                            </select>
-                        </td>
-                    </tr>
-                `;
-            });
-            document.getElementById('projectsTableBody').innerHTML = projHtml;
+            currentUser = user; userData = account.data;
+            
+            // قفل الانتقال السلس بالأنيميشن
+            document.getElementById('auth-screen').classList.remove('active');
+            setTimeout(() => {
+                document.getElementById('game-screen').classList.add('active');
+                document.getElementById('user-display').innerText = currentUser;
+                currentEnergy = 100 + (userData.upgrades.maxenergy * 25);
+                updateUI();
+            }, 150);
         }
 
-        // إضافة موظف جديد مع فحص صارم لمنع تكرار الحساب والاسم
-        function addEmployee(e) {
-            e.preventDefault();
-            let nameInput = document.getElementById('empName').value.trim();
-            let companyInput = document.getElementById('empCompany').value;
-            let salaryInput = document.getElementById('empSalary').value;
-            let roleInput = document.getElementById('empRole').value.trim();
+        function importSharedAccount() {
+            let code = document.getElementById('import-code').value.trim(); if(!code) return alert("الصق الكود أولاً!");
+            try {
+                let decrypted = atob(code); let parsed = JSON.parse(decrypted);
+                if(parsed.username && parsed.accountData) {
+                    localStorage.setItem("glass_user_" + parsed.username, JSON.stringify({ password: "SharedPlayerPass123", data: parsed.accountData }));
+                    document.getElementById('username').value = parsed.username; document.getElementById('password').value = "SharedPlayerPass123";
+                    alert(`✅ تم ربط الحساب الآمن [ ${parsed.username} ] بنجاح! سجل دخولك الآن.`);
+                }
+            } catch(e) { alert("الكود تالف أو غير صالح للحقن المباشر!"); }
+        }
 
-            // الفحص والمنع الجوهري لتكرار الاسم
-            let isDuplicate = employees.some(emp => emp.name.toLowerCase() === nameInput.toLowerCase());
+        function logout() { saveData(); currentUser = null; document.getElementById('game-screen').classList.remove('active'); setTimeout(() => document.getElementById('auth-screen').classList.add('active'), 150); }
+        function saveData() { if(currentUser) { let acc = JSON.parse(localStorage.getItem("glass_user_" + currentUser)); acc.data = userData; localStorage.setItem("glass_user_" + currentUser, JSON.stringify(acc)); } }
+        function calculatePower() { return (1 + userData.pets.reduce((s, p) => s + (PET_DATABASE[p] ? PET_DATABASE[p].power : 0), 0)) * (1 + userData.upgrades.double); }
 
-            if (isDuplicate) {
-                showNotification('danger', `خطأ أمني: الاسم "${nameInput}" مسجل مسبقاً في قاعدة بيانات شركة Company. يرجى إدخال اسم رباعي فريد.`);
-                return;
+        function handlePlayerClick() {
+            if (isBanned) return; let now = Date.now(); let diff = now - lastClickTime; lastClickTime = now;
+            let clickLimit = Math.max(30, 70 - (userData.upgrades.shield * 8));
+            if (diff < clickLimit) { clickViolations++; if (clickViolations > 4) { triggerAntiCheatBan(); return; } } else { if (clickViolations > 0) clickViolations--; }
+            if (currentEnergy < 4) { document.getElementById('cheat-alert').innerText = "❌ نفذ مخزون الطاقة الحالي!"; return; }
+            currentEnergy -= 4; userData.coins += calculatePower(); updateUI(); saveData();
+        }
+
+        function triggerAntiCheatBan() { isBanned = true; let penalty = Math.floor(userData.coins * 0.08); userData.coins = Math.max(0, userData.coins - penalty); document.getElementById('click-target').style.display = 'none'; document.getElementById('anti-bot-popup').style.display = 'block'; document.getElementById('cheat-alert').innerText = `🚨 رصد تلقائي! تم خصم غرامة: -${penalty} 💰`; updateUI(); }
+        function resetAntiBot() { isBanned = false; clickViolations = 0; currentEnergy = 40; document.getElementById('anti-bot-popup').style.display = 'none'; document.getElementById('click-target').style.display = 'flex'; document.getElementById('cheat-alert').innerText = "✅ تم معايرة السيستم."; updateUI(); saveData(); }
+
+        function buyUpgrade(type) {
+            let currentLvl = userData.upgrades[type] || 0;
+            let baseCosts = { double: 200, energy: 350, luck: 500, trade: 600, maxenergy: 400, auto: 1000, shield: 1500 };
+            let cost = Math.floor(baseCosts[type] * Math.pow(2.2, currentLvl));
+            if (userData.coins < cost) return alert("الكاش المتاح لا يكفي!");
+            userData.coins -= cost; userData.upgrades[type] = currentLvl + 1; updateUI(); saveData();
+        }
+
+        function buyEgg(eggType) {
+            let prices = { starter: 1000, legendary: 20000, dimension: 150000, heroes: 1000000, gods: 10000000, emperors: 50000000 };
+            let price = prices[eggType];
+            if(userData.coins < price) return alert("رصيدك لا يكفي لشراء هذه البيضة المتقدمة!");
+            userData.coins -= price;
+
+            let pool = EGG_CHANCES[eggType]; let rand = Math.random() * 100;
+            let luckBonus = userData.upgrades.luck * 2.5; let cumulative = 0; let selectedPet = pool[0].pet;
+
+            for(let item of pool) {
+                let chance = item.chance;
+                if (item.pet === 'img_8' || item.pet === 'img_10' || item.pet === 'img_12' || item.pet === 'img_14') chance += luckBonus;
+                cumulative += chance; if(rand <= cumulative) { selectedPet = item.pet; break; }
             }
-
-            let newEmp = {
-                id: Date.now(),
-                name: nameInput,
-                company: companyInput,
-                salary: Number(salaryInput),
-                role: roleInput,
-                bonus: 0,
-                deduct: 0,
-                status: "حاضر",
-                time: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
-            };
-
-            employees.push(newEmp);
-            document.getElementById('employeeForm').reset();
-            showNotification('success', `تم تسجيل الموظف "${nameInput}" وضمه للنظام بنجاح.`);
-            renderAll();
+            
+            userData.pets.push(selectedPet);
+            openRewardPopup(PET_DATABASE[selectedPet]);
+            updateUI(); saveData();
         }
 
-        function deleteEmployee(id) {
-            employees = employees.filter(emp => emp.id !== id);
-            showNotification('success', 'تم حذف السجل المحدد وشطبه نهائياً من قاعدة البيانات الموحدة.');
-            renderAll();
+        // بوب اب تفقيس الكائنات الجديد بنصف الشاشة تماماً مع التهنئة
+        function openRewardPopup(pet) {
+            let ov = document.getElementById('reward-popup');
+            document.getElementById('popup-pet-avatar').innerText = pet.avatar;
+            let congrats = document.getElementById('popup-pet-congrats');
+            congrats.innerText = `مبروك! لقد حصلت على "${pet.name}"`;
+            congrats.className = "popup-title rarity-" + pet.rarity;
+            document.getElementById('popup-pet-details').innerHTML = `الندرة: <b>[${pet.rarity}]</b> | القوة المضافة: <span style="color:#00ffaa;">+${pet.power} ⚡</span>`;
+            ov.classList.add('popup-open');
+        }
+        function closeRewardPopup() { document.getElementById('reward-popup').classList.remove('popup-open'); }
+
+        // فتح واجهة البيع الفردي للحيوان المحدد بدلاً من بيع الكل
+        function openSellPopup(index) {
+            petIndexToSell = index;
+            let petKey = userData.pets[index];
+            let pet = PET_DATABASE[petKey];
+            if(!pet) return;
+
+            let payout = pet.power * 15;
+            document.getElementById('sell-pet-avatar').innerText = pet.avatar;
+            document.getElementById('sell-pet-name').innerText = pet.name;
+            document.getElementById('sell-pet-name').className = "rarity-" + pet.rarity;
+            document.getElementById('sell-pet-payout').innerText = payout.toLocaleString();
+            
+            document.getElementById('sell-popup').classList.add('popup-open');
         }
 
-        function updateFinance(id, field, value) {
-            let emp = employees.find(e => e.id === id);
-            if(emp) { emp[field] = Number(value) || 0; renderAll(); }
+        function closeSellPopup() { 
+            document.getElementById('sell-popup').classList.remove('popup-open'); 
+            petIndexToSell = null; 
         }
 
-        function toggleAttendance(id, newStatus) {
-            let emp = employees.find(e => e.id === id);
-            if(emp) {
-                emp.status = newStatus;
-                emp.time = newStatus === "حاضر" ? new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) : "-";
-                showNotification('success', `تم رصد حالة الموظف ${emp.name} إلى: ${newStatus}`);
-                renderAll();
+        // تنفيذ عملية البيع الفردية للحيوان المضغوط عليه فقط وإعطائه كاش
+        function executeSingleSell() {
+            if(petIndexToSell === null) return;
+            let petKey = userData.pets[petIndexToSell];
+            let pet = PET_DATABASE[petKey];
+            
+            if(pet) {
+                let payout = pet.power * 15;
+                userData.coins += payout;
+                userData.pets.splice(petIndexToSell, 1); // مسح الحيوان المحدد فقط من المصفوفة
             }
+            
+            closeSellPopup();
+            updateUI();
+            saveData();
         }
 
-        function addProject(e) {
-            e.preventDefault();
-            let title = document.getElementById('projTitle').value.trim();
-            let assignee = document.getElementById('projAssignee').value;
-            let priority = document.getElementById('projPriority').value;
+        function updateUI() {
+            let maxEnergy = 100 + (userData.upgrades.maxenergy * 25);
+            document.getElementById('coins-display').innerText = Math.floor(userData.coins).toLocaleString();
+            document.getElementById('power-display').innerText = calculatePower().toLocaleString();
+            document.getElementById('energy-bar').style.width = (currentEnergy / maxEnergy * 100) + "%";
+            document.getElementById('energy-text').innerText = Math.floor(currentEnergy);
+            document.getElementById('max-energy-text').innerText = maxEnergy;
 
-            projects.push({ id: Date.now(), title: title, assignee: assignee, priority: priority, status: "قيد التنفيذ" });
-            document.getElementById('projectForm').reset();
-            showNotification('success', `تم إسناد المشروع والمهمة بنجاح وتعميد ملف المتابعة.`);
-            renderAll();
+            let baseCosts = { double: 200, energy: 350, luck: 500, trade: 600, maxenergy: 400, auto: 1000, shield: 1500 };
+            ["double", "energy", "luck", "trade", "maxenergy", "auto"].forEach(type => {
+                let lvl = userData.upgrades[type] || 0;
+                let cost = Math.floor(baseCosts[type] * Math.pow(2.2, lvl));
+                let lEl = document.getElementById(`lvl-${type}`); if(lEl) lEl.innerText = lvl;
+            });
+
+            // تحديث الانفنتوري وربط كروت الحيوانات بحدث الضغط والبيع الفردي
+            let invList = document.getElementById('inventory-list'); invList.innerHTML = "";
+            userData.pets.forEach((petKey, idx) => {
+                let pet = PET_DATABASE[petKey];
+                if(pet) {
+                    let card = document.createElement('div'); card.className = "pet-card rarity-" + pet.rarity;
+                    card.setAttribute("onclick", `openSellPopup(${idx})`); // كود الضغط والبيع للحيوان الفردي
+                    card.innerHTML = `<div class="pet-avatar">${pet.avatar}</div><b>${pet.name}</b><span>⚡ +${pet.power}</span>`;
+                    invList.appendChild(card);
+                }
+            });
         }
 
-        function updateProjectStatus(id, newStatus) {
-            let p = projects.find(proj => proj.id === id);
-            if(p) {
-                p.status = newStatus;
-                showNotification('success', `تم تغيير وضعية الملف الموجه إلى: ${newStatus}`);
-                renderAll();
-            }
-        }
-
-        // نظام التنبيهات الموقوتة الذكي والمنبثق
-        function showNotification(type, msg) {
-            let alertId = type === 'success' ? 'systemSuccess' : 'systemAlert';
-            let alertEl = document.getElementById(alertId);
-            alertEl.innerHTML = `<i class="fa-solid ${type==='success'?'fa-circle-check':'fa-triangle-exclamation'}"></i> ${msg}`;
-            alertEl.style.display = 'block';
-            setTimeout(() => { alertEl.style.display = 'none'; }, 4000);
-        }
+        function checkAdminAccess() { if (isAdminAuthenticated) return true; let pin = prompt("🔒 يرجى تأكيد الرمز السري للمسؤول:"); if (pin === CORRECT_PIN) { isAdminAuthenticated = true; return true; } alert("رمز فاشل!"); return false; }
+        function toggleAdminPanel() { let panel = document.getElementById('admin-panel-box'); if (panel.style.display === 'block') { panel.style.display = 'none'; return; } if (checkAdminAccess()) panel.style.display = 'block'; }
+        function adminGiveCoins(a) { if (!isAdminAuthenticated && !checkAdminAccess()) return; userData.coins += a; updateUI(); saveData(); }
+        function adminResetBan() { if (!isAdminAuthenticated && !checkAdminAccess()) return; resetAntiBot(); }
+        function playerGetShareCode() { if(!currentUser) return; let pkg = { username: currentUser, accountData: { coins: userData.coins, pets: userData.pets, upgrades: userData.upgrades } }; let code = btoa(JSON.stringify(pkg)); document.getElementById('admin-output-zone').style.display = 'block'; document.getElementById('admin-share-text').value = code; document.getElementById('admin-share-text').select(); }
     </script>
 </body>
 </html>
